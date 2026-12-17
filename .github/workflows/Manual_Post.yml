@@ -8,10 +8,8 @@ on:
         required: true
         type: choice
         options:
-          - greenhaven
           - moonchill
           - stray_cat_1
-          - stray_cat_2
 
 jobs:
   run-bot:
