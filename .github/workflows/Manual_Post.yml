@@ -53,4 +53,3 @@ jobs:
         env:
           PYTHONUNBUFFERED: 1
         run: python -m src.main --bot ${{ inputs.bot }} --mode manual
-Update Manual_Post - keep only 2 bots + Python 3.12
