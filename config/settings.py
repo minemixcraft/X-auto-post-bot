@@ -28,14 +28,14 @@ SCHEDULE_CONFIG = {
         "MSG_INDEX": 0,
         "UPLOAD_IMAGE": True
     },
-    "AFTERNOON": {
-        "CUTOFF_HOUR": 15,
-        "NAME": "Afternoon Round",
-        "TARGET_HOUR": 12,
-        "MAX_WAIT_MIN": 60,
-        "MSG_INDEX": 1,
-        "UPLOAD_IMAGE": False
-    },
+ "AFTERNOON": {
+    "CUTOFF_HOUR": 16,
+    "NAME": "Afternoon Round",
+    "TARGET_HOUR": 14,
+    "MAX_WAIT_MIN": 90,
+    "MSG_INDEX": 1,
+    "UPLOAD_IMAGE": False
+},
     "EVENING": {
         "NAME": "Evening Round",
         "TARGET_HOUR": 17,
