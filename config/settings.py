@@ -26,7 +26,7 @@ SCHEDULE_CONFIG = {
         "TARGET_HOUR": 8,
         "MAX_WAIT_MIN": 45,
         "MSG_INDEX": 0,
-        "UPLOAD_IMAGE": True
+        "UPLOAD_IMAGE": False
     },
     "AFTERNOON": {
         "CUTOFF_HOUR": 16,
