@@ -1,24 +1,10 @@
 name: Auto_Post
 on:
-  schedule:
-    # 1. รอบเช้า (เป้า 08:00 ไทย) -> ตื่น 07:00 ไทย
-    # สูตร: 07:00 - 7 = 00:00 UTC
-    - cron: '0 0 * * *'
-    
-    # 2. รอบบ่าย (เป้า 14:30-15:30 ไทย) -> ตื่น 14:00 ไทย
-    # สูตร: 14:00 - 7 = 07:00 UTC
-    - cron: '0 7 * * *'
-    
-    # 3. รอบเย็น (เป้า 17:00 ไทย) -> ตื่น 16:00 ไทย
-    # สูตร: 16:00 - 7 = 09:00 UTC
-    - cron: '0 9 * * *'
   workflow_dispatch:
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    # ต้องมากกว่า SYSTEM_CONFIG["MAX_RUNTIME_MIN"] (110) ใน config/settings.py
-    # ไม่งั้น job จะถูกตัดกลางคันก่อนบอทโพสต์ (worst case: รอถึงเป้า 60 + สุ่มดีเลย์ 50 = 110 นาที)
     timeout-minutes: 120
     strategy:
       fail-fast: false
