@@ -10,7 +10,7 @@ MAX_RECENT = 5  # ไม่ให้ใช้ซ้ำภายใน 5 คร�
 def prepare_tweet_content(msg_index, messages_list, hashtag_pool):
     """
     สุ่มเลือกข้อความจากลิสต์ทั้งหมด โดยหลีกเลี่ยงข้อความที่เพิ่งใช้ไป
-    แล้วสุ่มแฮชแท็กมาต่อท้าย (จำกัดจำนวน)
+    มีโอกาส 35% ที่จะไม่ใส่แฮชแท็กเลย
     """
     global _recently_used
     
@@ -25,7 +25,7 @@ def prepare_tweet_content(msg_index, messages_list, hashtag_pool):
         available = messages_list[:]
         _recently_used.clear()
     
-    # สุ่มเลือก
+    # สุ่มเลือกข้อความ
     base_msg = random.choice(available).strip() + "\n\n"
     
     # บันทึกว่าใช้แล้ว
@@ -33,13 +33,18 @@ def prepare_tweet_content(msg_index, messages_list, hashtag_pool):
     if len(_recently_used) > MAX_RECENT:
         _recently_used.pop(0)
     
-    # สุ่มแฮชแท็ก (จำกัดไม่เกิน 4 ตัว เพื่อไม่ให้ดูสแปม)
-    tags = list(set(hashtag_pool))
-    random.shuffle(tags)
-    selected_tags = tags[:4]
-    
     final_msg = base_msg
     MAX_CHARS = TWITTER_LIMITS["MAX_CHARS"]
+    
+    # 35% โอกาสไม่ใส่แฮชแท็กเลย
+    if random.random() < 0.35:
+        return final_msg.strip()
+    
+    # 65% ที่เหลือ → สุ่มแฮชแท็ก 2-4 ตัว
+    tags = list(set(hashtag_pool))
+    random.shuffle(tags)
+    num_tags = random.randint(2, 4)
+    selected_tags = tags[:num_tags]
     
     for t in selected_tags:
         test_msg = final_msg + t + " "
